@@ -68,3 +68,63 @@ ESLint is configured through the `@nuxt/eslint` module with configuration in `es
 - Compatibility date is set to '2025-07-15' in nuxt.config.ts
 - DevTools are enabled in development mode
 - The project is configured as an ES module (`"type": "module"` in package.json)
+
+## Code Quality Requirements
+
+### Linting
+**IMPORTANT: All code must pass ESLint checks before committing.**
+- Always run `bun run lint` before committing changes
+- Fix any linting issues with `bun run lint:fix`
+- The project uses @nuxt/eslint module for consistent code quality
+- ESLint configuration is in `eslint.config.mjs`
+
+## Smoke Test Method
+
+### Quick Validation Process
+Before major commits or deployments, run this smoke test sequence:
+
+1. **Dependency Check**
+   ```bash
+   bun install
+   ```
+
+2. **Lint Check**
+   ```bash
+   bun run lint
+   ```
+
+3. **Build Test**
+   ```bash
+   bun run build
+   ```
+
+4. **Development Server Test**
+   ```bash
+   bun run dev
+   # Verify:
+   # - Server starts without errors
+   # - 3D scene renders (rotating cube visible)
+   # - Console has no critical errors
+   # - Kill server with Ctrl+C
+   ```
+
+5. **Production Preview**
+   ```bash
+   bun run preview
+   # Verify production build works
+   ```
+
+### Automated Smoke Test Script
+Create `scripts/smoke-test.sh`:
+```bash
+#!/bin/bash
+set -e
+echo "🔥 Running smoke tests..."
+echo "1. Installing dependencies..."
+bun install
+echo "2. Running lint..."
+bun run lint
+echo "3. Building project..."
+bun run build
+echo "✅ Smoke tests passed!"
+```
