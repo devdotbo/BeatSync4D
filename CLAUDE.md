@@ -1,0 +1,67 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project Overview
+
+This is a Nuxt 4 application built with Vue 3 and TypeScript. The project uses Bun as the package manager and includes several Nuxt modules for enhanced functionality.
+
+## Common Development Commands
+
+### Development
+```bash
+bun run dev       # Start development server on http://localhost:3000
+```
+
+### Build & Production
+```bash
+bun run build     # Build for production
+bun run preview   # Preview production build locally
+bun run generate  # Generate static site
+```
+
+### Setup
+```bash
+bun install       # Install dependencies
+bun run postinstall  # Runs nuxt prepare automatically after install
+```
+
+## Architecture & Structure
+
+### Core Stack
+- **Nuxt 4.0.3** - Full-stack Vue.js framework with SSR/SSG capabilities
+- **Vue 3.5.18** - Reactive frontend framework
+- **TypeScript 5.6.3** - Type-safe JavaScript
+- **Bun** - JavaScript runtime and package manager
+
+### Nuxt Modules Configuration
+The application uses several official Nuxt modules configured in `nuxt.config.ts`:
+- `@nuxt/ui` - UI component library
+- `@nuxt/content` - Content management for Markdown/MDC files
+- `@nuxt/image` - Optimized image handling
+- `@nuxt/scripts` - Third-party script management
+- `@nuxt/eslint` - ESLint integration for code quality
+- `@nuxt/test-utils` - Testing utilities
+
+### Directory Structure
+- `/app` - Main application directory containing Vue components and pages
+  - `app.vue` - Root application component
+- `/public` - Static assets served directly (favicon, robots.txt)
+- `/.nuxt` - Auto-generated Nuxt build directory (git-ignored)
+
+### TypeScript Configuration
+The project uses Nuxt's automatic TypeScript configuration with project references split across:
+- `.nuxt/tsconfig.app.json` - Client-side TypeScript config
+- `.nuxt/tsconfig.server.json` - Server-side TypeScript config
+- `.nuxt/tsconfig.shared.json` - Shared configuration
+- `.nuxt/tsconfig.node.json` - Node.js specific config
+
+### ESLint Setup
+ESLint is configured through the `@nuxt/eslint` module with configuration in `eslint.config.mjs`. The setup uses Nuxt's recommended ESLint configuration.
+
+## Key Development Notes
+
+- The application is currently using the Nuxt welcome template
+- Compatibility date is set to '2025-07-15' in nuxt.config.ts
+- DevTools are enabled in development mode
+- The project is configured as an ES module (`"type": "module"` in package.json)
