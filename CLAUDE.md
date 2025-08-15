@@ -32,6 +32,7 @@ bun run postinstall  # Runs nuxt prepare automatically after install
 - **Nuxt 4.0.3** - Full-stack Vue.js framework with SSR/SSG capabilities
 - **Vue 3.5.18** - Reactive frontend framework
 - **TypeScript 5.6.3** - Type-safe JavaScript
+- **Three.js 0.179.1** - 3D graphics library via TresJS
 - **Bun** - JavaScript runtime and package manager
 
 ### Nuxt Modules Configuration
@@ -42,6 +43,7 @@ The application uses several official Nuxt modules configured in `nuxt.config.ts
 - `@nuxt/scripts` - Third-party script management
 - `@nuxt/eslint` - ESLint integration for code quality
 - `@nuxt/test-utils` - Testing utilities
+- `@tresjs/nuxt` - TresJS 3D graphics with Three.js for Vue
 
 ### Directory Structure
 - `/app` - Main application directory containing Vue components and pages
@@ -61,7 +63,8 @@ ESLint is configured through the `@nuxt/eslint` module with configuration in `es
 
 ## Key Development Notes
 
-- The application is currently using the Nuxt welcome template
+- The application features a TresJS 3D scene with a rotating cube
+- TresJS components are auto-imported via the @tresjs/nuxt module
 - Compatibility date is set to '2025-07-15' in nuxt.config.ts
 - DevTools are enabled in development mode
 - The project is configured as an ES module (`"type": "module"` in package.json)
